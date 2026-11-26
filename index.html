@@ -1,0 +1,527 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOL META - League of Legends</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #080d18;
+  --panel: #111b2c;
+  --panel2: #18253a;
+  --gold: #c8aa6e;
+  --text: #f0f3fa;
+  --muted: #8d9bb1;
+  --blue: #36a5d9;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, sans-serif;
+}
+
+header {
+  height: 75px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0c1422;
+  border-bottom: 1px solid #26344a;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.logo span { color: white; }
+
+nav { display: flex; gap: 25px; }
+
+nav a {
+  text-decoration: none;
+  color: #aab6c9;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+nav a:hover { color: var(--gold); }
+
+.hero {
+  padding: 75px 8% 55px;
+  background:
+    linear-gradient(90deg, #080d18 10%, #080d18bb 60%, #080d1880),
+    url("https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_0.jpg") center 35%/cover;
+}
+
+.hero h1 {
+  font-size: clamp(35px, 6vw, 65px);
+  margin: 10px 0;
+}
+
+.hero h1 span { color: var(--gold); }
+
+.hero p {
+  color: #bac5d5;
+  max-width: 550px;
+  line-height: 1.7;
+}
+
+.tag {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.container {
+  width: 85%;
+  max-width: 1250px;
+  margin: 40px auto;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: -20px;
+}
+
+.stat {
+  background: var(--panel);
+  border: 1px solid #26344a;
+  padding: 22px;
+  border-radius: 10px;
+}
+
+.stat h2 { color: var(--gold); margin: 0 0 7px; }
+.stat p { color: var(--muted); margin: 0; font-size: 12px; }
+
+.section-title {
+  font-size: 24px;
+  margin: 55px 0 20px;
+}
+
+.section-title span { color: var(--gold); }
+
+.filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+input, select {
+  background: var(--panel);
+  color: white;
+  border: 1px solid #34445b;
+  padding: 13px;
+  border-radius: 7px;
+  outline: none;
+}
+
+input { flex: 1; min-width: 180px; }
+
+select { cursor: pointer; }
+
+.champion-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 15px;
+}
+
+.champion {
+  background: var(--panel);
+  border: 1px solid #27364c;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: .2s;
+  cursor: pointer;
+}
+
+.champion:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+}
+
+.champion img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.champion-info { padding: 12px; }
+
+.champion-info h3 { margin: 0 0 8px; font-size: 14px; }
+
+.champion-info p {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.tier {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 800;
+  margin-top: 10px;
+  background: #59451f;
+  color: #f2cc70;
+}
+
+.tier.S {
+  background: #63332f;
+  color: #ff9b8d;
+}
+
+.tier.A {
+  background: #234c48;
+  color: #70dfbd;
+}
+
+.meta-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.meta-table th, .meta-table td {
+  padding: 16px;
+  border-bottom: 1px solid #29384e;
+  text-align: left;
+  font-size: 13px;
+}
+
+.meta-table th {
+  color: var(--gold);
+  background: var(--panel2);
+}
+
+.meta-table td { color: #c4cede; }
+
+.winrate { color: #5bd5a1 !important; font-weight: bold; }
+
+.build {
+  background: var(--panel);
+  border: 1px solid #26344a;
+  border-radius: 10px;
+  padding: 22px;
+  margin-bottom: 15px;
+}
+
+.build h3 { color: var(--gold); }
+
+.build p { color: #aab6c9; font-size: 13px; line-height: 1.8; }
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 35px;
+  border-top: 1px solid #26344a;
+  margin-top: 70px;
+  font-size: 12px;
+}
+
+#loading { color: var(--gold); padding: 20px; }
+
+@media(max-width:650px) {
+  nav { gap: 10px; }
+  nav a { font-size: 10px; }
+  header { padding: 0 4%; }
+  .container { width: 92%; }
+  .stats { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">LOL<span>META</span></div>
+  <nav>
+    <a href="#home">Accueil</a>
+    <a href="#tierlist">Tier List</a>
+    <a href="#meta">Meta</a>
+    <a href="#builds">Builds</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="tag">LEAGUE OF LEGENDS • META TRACKER</div>
+  <h1>DOMINE LA <span>META.</span></h1>
+  <p>
+    Découvre les champions les plus puissants, les meilleurs
+    picks et les tendances de League of Legends.
+    Prépare-toi à gagner tes prochaines ranked.
+  </p>
+</section>
+
+<main class="container">
+
+  <div class="stats">
+    <div class="stat">
+      <h2 id="patch">Chargement...</h2>
+      <p>Version Data Dragon</p>
+    </div>
+    <div class="stat">
+      <h2 id="champ-count">...</h2>
+      <p>Champions disponibles</p>
+    </div>
+    <div class="stat">
+      <h2>5</h2>
+      <p>Rôles disponibles</p>
+    </div>
+  </div>
+
+  <h2 class="section-title" id="tierlist">
+    CHAMPIONS <span>TIER LIST</span>
+  </h2>
+
+  <div class="filters">
+    <input id="search" placeholder="Rechercher un champion...">
+
+    <select id="role">
+      <option value="Tous">Tous les rôles</option>
+      <option value="Top">Top</option>
+      <option value="Jungle">Jungle</option>
+      <option value="Mid">Mid</option>
+      <option value="ADC">ADC</option>
+      <option value="Support">Support</option>
+    </select>
+
+    <select id="tier-filter">
+      <option value="Tous">Tous les tiers</option>
+      <option value="S+">S+</option>
+      <option value="S">S</option>
+      <option value="A">A</option>
+      <option value="B">B</option>
+    </select>
+  </div>
+
+  <div id="loading">Chargement des champions...</div>
+  <div class="champion-grid" id="champions"></div>
+
+  <h2 class="section-title" id="meta">
+    LA META <span>DU MOMENT</span>
+  </h2>
+
+  <p style="color:#8d9bb1;font-size:12px">
+    Exemple de classement à personnaliser avec tes statistiques.
+    Les tiers et winrates ci-dessous ne sont pas des données live.
+  </p>
+
+  <table class="meta-table">
+    <thead>
+      <tr>
+        <th>Rôle</th>
+        <th>Champion</th>
+        <th>Tier</th>
+        <th>Winrate exemple</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Top</td><td>Camille</td><td>S+</td><td class="winrate">52.4%</td></tr>
+      <tr><td>Jungle</td><td>Lee Sin</td><td>S</td><td class="winrate">51.2%</td></tr>
+      <tr><td>Mid</td><td>Ahri</td><td>S+</td><td class="winrate">52.1%</td></tr>
+      <tr><td>ADC</td><td>Jinx</td><td>S</td><td class="winrate">51.8%</td></tr>
+      <tr><td>Support</td><td>Thresh</td><td>A</td><td class="winrate">50.9%</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="section-title" id="builds">
+    BUILDS <span>RECOMMANDÉS</span>
+  </h2>
+
+  <div class="build">
+    <h3>Ahri — Mid Lane</h3>
+    <p>
+      Rôle : Mage / Assassin<br>
+      Sorts : Flash + Téléportation<br>
+      Style : Burst magique et mobilité<br>
+      Build indicatif : Luden, Bottes du sorcier,
+      Fléau de Liche, Coiffe de Rabadon.
+    </p>
+  </div>
+
+  <div class="build">
+    <h3>Jinx — ADC</h3>
+    <p>
+      Rôle : Tireur<br>
+      Sorts : Flash + Soin<br>
+      Style : Dégâts physiques et teamfight<br>
+      Build indicatif : Lame du roi déchu,
+      Tueur de krakens, Rappel mortel.
+    </p>
+  </div>
+
+  <div class="build">
+    <h3>Lee Sin — Jungle</h3>
+    <p>
+      Rôle : Combattant<br>
+      Sorts : Flash + Châtiment<br>
+      Style : Ganks et mobilité<br>
+      Build indicatif : Objets de combattant
+      et pénétration d'armure.
+    </p>
+  </div>
+
+</main>
+
+<footer>
+  LOL META — Fan project non officiel.
+  League of Legends est une marque de Riot Games.
+</footer>
+
+<script>
+let allChampions = [];
+let patch = "";
+
+const tierData = {
+  "Ahri": "S+",
+  "Camille": "S+",
+  "LeeSin": "S",
+  "Jinx": "S",
+  "Thresh": "A",
+  "Yasuo": "A",
+  "Lux": "A",
+  "Garen": "B",
+  "Darius": "S",
+  "Ezreal": "A",
+  "Kaisa": "S",
+  "Vi": "A"
+};
+
+const roles = {
+  "Top": ["Camille", "Garen", "Darius", "Aatrox", "Fiora"],
+  "Jungle": ["LeeSin", "Vi", "Graves", "Viego", "Amumu"],
+  "Mid": ["Ahri", "Yasuo", "Lux", "Syndra", "Zed"],
+  "ADC": ["Jinx", "Ezreal", "Kaisa", "Jhin", "Caitlyn"],
+  "Support": ["Thresh", "Lux", "Leona", "Lulu", "Nautilus"]
+};
+
+function getRole(id) {
+  for (const [role, champions] of Object.entries(roles)) {
+    if (champions.includes(id)) return role;
+  }
+  return "Non classé";
+}
+
+async function loadChampions() {
+  try {
+    const versions = await fetch(
+      "https://ddragon.leagueoflegends.com/api/versions.json"
+    ).then(r => r.json());
+
+    patch = versions[0];
+
+    document.getElementById("patch").textContent = patch;
+
+    const response = await fetch(
+      `https://ddragon.leagueoflegends.com/cdn/${patch}/data/fr_FR/champion.json`
+    );
+
+    const data = await response.json();
+
+    allChampions = Object.values(data.data);
+
+    document.getElementById("champ-count").textContent =
+      allChampions.length;
+
+    document.getElementById("loading").style.display = "none";
+
+    displayChampions();
+
+  } catch (error) {
+    document.getElementById("loading").textContent =
+      "Impossible de charger les champions. Vérifie ta connexion.";
+  }
+}
+
+function displayChampions() {
+  const search = document.getElementById("search").value.toLowerCase();
+  const role = document.getElementById("role").value;
+  const selectedTier = document.getElementById("tier-filter").value;
+
+  const filtered = allChampions.filter(champ => {
+    const tier = tierData[champ.id] || "B";
+    const champRole = getRole(champ.id);
+
+    return (
+      champ.name.toLowerCase().includes(search) &&
+      (role === "Tous" || champRole === role) &&
+      (selectedTier === "Tous" || tier === selectedTier)
+    );
+  });
+
+  document.getElementById("champions").innerHTML =
+    filtered.map(champ => {
+      const tier = tierData[champ.id] || "B";
+      const role = getRole(champ.id);
+
+      const image =
+        `https://ddragon.leagueoflegends.com/cdn/${patch}/img/champion/${champ.image.full}`;
+
+      return `
+        <article class="champion"
+          onclick="showChampion('${champ.id}')">
+          <img src="${image}" alt="${champ.name}" loading="lazy">
+          <div class="champion-info">
+            <h3>${champ.name}</h3>
+            <p>${role}</p>
+            <span class="tier ${tier}">${tier} TIER</span>
+          </div>
+        </article>
+      `;
+    }).join("");
+
+  if (filtered.length === 0) {
+    document.getElementById("champions").innerHTML =
+      "<p>Aucun champion trouvé.</p>";
+  }
+}
+
+function showChampion(id) {
+  const champ = allChampions.find(c => c.id === id);
+  if (!champ) return;
+
+  alert(
+    champ.name + "\n\n" +
+    champ.title + "\n\n" +
+    champ.blurb
+  );
+}
+
+document.getElementById("search").addEventListener(
+  "input", displayChampions
+);
+
+document.getElementById("role").addEventListener(
+  "change", displayChampions
+);
+
+document.getElementById("tier-filter").addEventListener(
+  "change", displayChampions
+);
+
+loadChampions();
+</script>
+
+</body>
+</html>
